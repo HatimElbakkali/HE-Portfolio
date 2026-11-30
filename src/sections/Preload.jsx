@@ -13,6 +13,7 @@ const containerVariants = {
   },
 };
 
+
 const characterVariants = {
   hidden: {
     opacity: 0,
