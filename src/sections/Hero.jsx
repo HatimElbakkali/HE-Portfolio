@@ -50,23 +50,23 @@ export default function Hero() {
             <span>Hi I'm</span>
             <span>Hatim</span>
           </h1>
-          <p className="lg:hidden font-title text-[clamp(1.75rem,6vw,2.25rem)] md:text-4xl text-gradient">
+          <p className="md:hidden font-title text-[clamp(1.75rem,6vw,2.25rem)] md:text-4xl text-gradient">
             Junior Full-Stack Developer
           </p>
         </div>
       </div>
 
       {/* Desktop side info */}
-      <div className="hidden lg:flex absolute left-10 top-[50%] items-center gap-2 z-30">
+      <div className="hidden md:flex absolute left-10 top-[50%] items-center gap-2 z-30">
         <PulseDot reduce={reduce} />
         <p className="font-text text-[min(2rem,3svh)] font-medium">Currently studying at CMC</p>
       </div>
 
-      <div className="hidden lg:block absolute left-10 top-[58%] max-w-[230px] xl:max-w-[260px] 2xl:max-w-[360px]  z-30">
-        <p className="font-title text-[min(1.875rem,4svh)] bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+      <div className="hidden md:block absolute left-10 top-[58%] max-w-[230px] xl:max-w-[260px] 2xl:max-w-[360px]  z-30">
+        <p className="font-title text-[min(1.75rem,4svh)] xl:text-[min(1.875rem,4svh)] bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
           Junior Full-Stack Developer
         </p>
-        <p className="font-text font-light mt-2 mr-10 text-[min(2rem,3.75svh)] leading-[1]">
+        <p className="font-text font-light mt-2 mr-10 text-[min(1.5rem,3.75svh)] xl:text-[min(2rem,3.75svh)] leading-[1]">
           Building secure, scalable and high-performance web applications from frontend to backend.
         </p>
       </div>
