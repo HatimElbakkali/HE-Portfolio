@@ -79,6 +79,7 @@ export default function Hero() {
           height={1100}
           fetchPriority="high"
           decoding="async"
+          loading="eager"
           className="
   grayscale absolute bottom-0 left-1/2 -translate-x-1/2 max-w-none
   h-full w-auto object-contain object-bottom

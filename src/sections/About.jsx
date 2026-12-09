@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import tickerItems from "../data/tickerItems.js";
-import HatimElbakkaliAbout from "../assets/images/HatimElbakkaliAbout.png";
+import HatimElbakkaliAbout from "../assets/images/HatimElbakkaliAbout.webp";
 import { socialLinks } from "../data/socialLinks.js";
 import {
   motion,

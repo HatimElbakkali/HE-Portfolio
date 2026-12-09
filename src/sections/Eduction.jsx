@@ -4,6 +4,7 @@ import { education } from "../data/eduction";
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import HatimElbakkali3D from "../assets/images/HatimElbakkali3D.webp";
+console.log(education[0].period);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -166,7 +167,7 @@ export default function Eduction() {
             whileInView="show"
             viewport={VIEWPORT}
           >
-            {education.map((ed) => (
+            {education.map((ed, index) => (
               <motion.div
                 key={ed.id}
                 variants={rowUp}
@@ -197,7 +198,9 @@ export default function Eduction() {
                 <div>
                   <motion.p
                     variants={itemUp}
-                    className="font-text font-medium text-[16px] text-[#737373]"
+                    className={`font-text font-medium text-[16px] ${
+                      index === 0 ? "text-primary" : "text-[#737373]"
+                    }`}
                   >
                     {ed.period}
                   </motion.p>
