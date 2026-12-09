@@ -3,26 +3,23 @@ import { createPortal } from "react-dom";
 import { education } from "../data/eduction";
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import {HatimElbakkali3D} from "../assets/images/HatimElbakkali3D.png"
+import HatimElbakkali3D from "../assets/images/HatimElbakkali3D.png"
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-// container: row mor row
 const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.35, delayChildren: 0.15 } },
 };
 
-// kol row: kat-stagger l-contenu dyalha
 const rowUp = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12 } },
 };
 
-// kol element dakhel row (date, school, title, desc)
 const itemUp = {
   hidden: { opacity: 0, y: 24 },
   show: {
@@ -32,7 +29,6 @@ const itemUp = {
   },
 };
 
-// l-border kat-rsem
 const lineDraw = {
   hidden: { scaleX: 0 },
   show: {
@@ -66,7 +62,6 @@ function AnimatedText({ text }) {
 
 const VIEWPORT = { once: true, amount: 0.1 };
 
-// image hover
 const IMG_W = 200;
 const IMG_H = 260;
 const OFFSET = 24;
@@ -97,7 +92,6 @@ export default function Eduction() {
         </motion.h2>
 
         <div className="flex flex-col xl:flex-row justify-center items-center gap-14 xl:gap-28">
-          {/* Section A */}
           <motion.div
             variants={charContainer}
             initial="hidden"
@@ -107,7 +101,7 @@ export default function Eduction() {
             <h1 className="max-w-[800px] font-title font-medium text-4xl text-center">
               <motion.img
                 variants={charVariant}
-                className="inline-block w-15 align-middle"
+                className="inline-block w-15 align-middle drop-shadow-[0_0_15px_rgba(11,189,224,0.6)]"
                 src={HatimElbakkali3D}
                 alt=""
               />
@@ -144,7 +138,6 @@ export default function Eduction() {
             </h1>
           </motion.div>
 
-          {/* Section B */}
           <motion.div
             className="flex flex-col w-full"
             variants={stagger}
@@ -164,13 +157,11 @@ export default function Eduction() {
                 onMouseMove={(e) => setPosition(getPos(e.clientX, e.clientY))}
                 onMouseLeave={() => setActiveImage(null)}
               >
-                {/* border kat-rsem */}
                 <motion.span
                   variants={lineDraw}
                   style={{ originX: 0 }}
                   className="absolute top-0 left-0 h-px w-full bg-[#E5E5E5]"
                 />
-
                 <div>
                   <motion.p
                     variants={itemUp}
@@ -203,7 +194,6 @@ export default function Eduction() {
               </motion.div>
             ))}
 
-            {/* border l-akhir */}
             <motion.div variants={rowUp} className="relative pt-6 pb-6">
               <motion.span
                 variants={lineDraw}
@@ -215,7 +205,6 @@ export default function Eduction() {
         </div>
       </div>
 
-      {/* Image hover f Portal: direct f body */}
       {createPortal(
         <AnimatePresence>
           {activeImage && (
@@ -224,7 +213,7 @@ export default function Eduction() {
               src={activeImage}
               alt=""
               style={{ width: IMG_W, height: IMG_H }}
-              className="pointer-events-none fixed left-0 top-0 z-[1000] rounded-lg object-cover shadow-2xl"
+              className="pointer-events-none fixed left-0 top-0 z-[1000] rounded-lg object-cover shadow-2xl -translate-x-1/2 -translate-y-1/2"
               initial={{ opacity: 0, scale: 0.85, x: position.x, y: position.y }}
               animate={{ opacity: 1, scale: 1, x: position.x, y: position.y }}
               exit={{ opacity: 0, scale: 0.85 }}

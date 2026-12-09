@@ -11,7 +11,7 @@ import Footer from "../components/Footer.jsx";
 function Home() {
   return (
     <>
-      {/* <Preload /> */}
+      <Preload />
       <Navbar />
       <main>
         <Hero />
