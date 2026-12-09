@@ -1,3 +1,6 @@
+import StudiedAtCMC from "../assets/images/StudiedAtCMC.jpg";
+import StudiedAtISTA from "../assets/images/StudiedAtISTA.jpg";
+import StudiedAtKadi from "../assets/images/StudiedAtKadi.jpg";
 
 export const education = [
   {
@@ -7,7 +10,7 @@ export const education = [
     title: "Specialized Technician in Digital Development – Web Full-Stack",
     description:
       "Currently pursuing a second-year Web Full-Stack Development program in the Excellence Class, focusing on full-stack development, databases, and cloud technologies.",
-    image: "/src/assets/images/StudiedAtCMC.jpg",
+    image: StudiedAtCMC,
   },
   {
     id: 2,
@@ -16,7 +19,7 @@ export const education = [
     title: "Digital Development – Common Core",
     description:
       "Completed the first year of Digital Development with a grade of 16.88/20, ranking 2nd in my class. Built foundational skills in programming, web development, and database management.",
-    image: "/src/assets/images/StudiedAtISTA.jpg",
+    image: StudiedAtISTA,
   },
   {
     id: 3,
@@ -25,6 +28,6 @@ export const education = [
     title: "Baccalaureate in Physical Sciences",
     description:
       "Completed the Baccalaureate in Physical Sciences, focusing on Physics, Chemistry, and Mathematics, with a grade of 10.51/20 (Pass).",
-    image: "/src/assets/images/StudiedAtKadi.jpg",
+    image: StudiedAtKadi,
   },
 ];
