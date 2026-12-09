@@ -1,6 +1,6 @@
-import StudiedAtCMC from "../assets/images/StudiedAtCMC.jpg";
-import StudiedAtISTA from "../assets/images/StudiedAtISTA.jpg";
-import StudiedAtKadi from "../assets/images/StudiedAtKadi.jpg";
+import StudiedAtCMC from "../assets/images/StudiedAtCMC.webp";
+import StudiedAtISTA from "../assets/images/StudiedAtISTA.webp";
+import StudiedAtKadi from "../assets/images/studiedAtKadi2.jpg";
 
 export const education = [
   {

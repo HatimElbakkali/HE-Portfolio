@@ -53,7 +53,7 @@ html.menu-open {
   }
 
   .text-section {
-    @apply text-center text-4xl my-10 xl:text-4xl 2xl:text-6xl lg:my-25
+    @apply text-center text-4xl my-18 xl:text-4xl 2xl:text-6xl lg:my-28
   }
 
   .pill {
@@ -188,6 +188,24 @@ html.menu-open .blob {
   to {
     transform: translateX(-25%);
   }
+}
+
+@keyframes avatar-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(11, 189, 224, 0.4))
+      drop-shadow(0 0 12px rgba(11, 189, 224, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 10px rgba(11, 189, 224, 1))
+      drop-shadow(0 0 30px rgba(11, 189, 224, 0.8))
+      drop-shadow(0 0 55px rgba(11, 189, 224, 0.5));
+  }
+}
+
+.avatar-glow {
+  animation: avatar-glow 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

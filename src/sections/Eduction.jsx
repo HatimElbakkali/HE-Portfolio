@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { education } from "../data/eduction";
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import HatimElbakkali3D from "../assets/images/HatimElbakkali3D.png"
+import HatimElbakkali3D from "../assets/images/HatimElbakkali3D.webp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -64,12 +64,11 @@ const VIEWPORT = { once: true, amount: 0.1 };
 
 const IMG_W = 200;
 const IMG_H = 260;
-const OFFSET = 24;
 
 const getPos = (x, y) => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const left = x + OFFSET + IMG_W > vw ? x - OFFSET - IMG_W : x + OFFSET;
+  const left = Math.min(Math.max(x - IMG_W / 2, 12), vw - IMG_W - 12);
   const top = Math.min(Math.max(y - IMG_H / 2, 12), vh - IMG_H - 12);
   return { x: left, y: top };
 };
@@ -101,34 +100,56 @@ export default function Eduction() {
             <h1 className="max-w-[800px] font-title font-medium text-4xl text-center">
               <motion.img
                 variants={charVariant}
-                className="inline-block w-15 align-middle drop-shadow-[0_0_15px_rgba(11,189,224,0.6)]"
+                loading="lazy"
+                className="inline-block w-15 align-middle avatar-glow"
                 src={HatimElbakkali3D}
                 alt=""
               />
               <AnimatedText text="A continuous journey of learning" />
-              <motion.span variants={charVariant} className="inline-block align-middle">
-                <Icon icon="energy-icons:graduation-cap-20" className="text-primary ml-1.5" />
+              <motion.span
+                variants={charVariant}
+                className="inline-block align-middle"
+              >
+                <Icon
+                  icon="energy-icons:graduation-cap-20"
+                  className="text-primary ml-1.5"
+                />
               </motion.span>
               <AnimatedText text=", growth" />
-              <motion.span variants={charVariant} className="inline-block align-middle">
-                <Icon icon="energy-icons:trending-up-20" className="text-primary ml-1.5" />
+              <motion.span
+                variants={charVariant}
+                className="inline-block align-middle"
+              >
+                <Icon
+                  icon="energy-icons:trending-up-20"
+                  className="text-primary ml-1.5"
+                />
               </motion.span>
               <AnimatedText text=", and technical excellence, building" />
-              <motion.span variants={charVariant} className="inline-block align-middle">
+              <motion.span
+                variants={charVariant}
+                className="inline-block align-middle"
+              >
                 <Icon
                   icon="arcticons:emoji-hammer-and-pick"
                   className="text-primary ml-1.5 stroke-[1.75] size-10"
                 />
               </motion.span>
               <AnimatedText text="a strong foundation in software development" />
-              <motion.span variants={charVariant} className="inline-block align-middle">
+              <motion.span
+                variants={charVariant}
+                className="inline-block align-middle"
+              >
                 <Icon
                   icon="andrsrxn:code-slash"
                   className="text-primary mx-1.5 stroke-[1.75] size-10"
                 />
               </motion.span>
               <AnimatedText text="and engineering" />
-              <motion.span variants={charVariant} className="inline-block align-middle">
+              <motion.span
+                variants={charVariant}
+                className="inline-block align-middle"
+              >
                 <Icon
                   icon="andrsrxn:hard-hat"
                   className="text-primary mx-1.5 stroke-[1.75] size-10"
@@ -156,6 +177,17 @@ export default function Eduction() {
                 }}
                 onMouseMove={(e) => setPosition(getPos(e.clientX, e.clientY))}
                 onMouseLeave={() => setActiveImage(null)}
+                onTouchStart={(e) => {
+                  const t = e.touches[0];
+                  setActiveImage(ed.image);
+                  setPosition(getPos(t.clientX, t.clientY));
+                }}
+                onTouchMove={(e) => {
+                  const t = e.touches[0];
+                  setPosition(getPos(t.clientX, t.clientY));
+                }}
+                onTouchEnd={() => setTimeout(() => setActiveImage(null), 1200)}
+                onTouchCancel={() => setActiveImage(null)}
               >
                 <motion.span
                   variants={lineDraw}
@@ -194,7 +226,7 @@ export default function Eduction() {
               </motion.div>
             ))}
 
-            <motion.div variants={rowUp} className="relative pt-6 pb-6">
+            <motion.div variants={rowUp} className="relative">
               <motion.span
                 variants={lineDraw}
                 style={{ originX: 0 }}
@@ -212,9 +244,24 @@ export default function Eduction() {
               key={activeImage}
               src={activeImage}
               alt=""
+              loading="lazy"
               style={{ width: IMG_W, height: IMG_H }}
-              className="pointer-events-none fixed left-0 top-0 z-[1000] rounded-lg object-cover shadow-2xl -translate-x-1/2 -translate-y-1/2"
-              initial={{ opacity: 0, scale: 0.85, x: position.x, y: position.y }}
+              className="
+  pointer-events-none
+  fixed left-0 top-0
+  z-[1000]
+  w-[280px] h-[380px]
+  rounded-[4px]
+  object-cover
+  shadow-2xl
+  transition-opacity duration-500
+"
+              initial={{
+                opacity: 0,
+                scale: 0.85,
+                x: position.x,
+                y: position.y,
+              }}
               animate={{ opacity: 1, scale: 1, x: position.x, y: position.y }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{
@@ -226,7 +273,7 @@ export default function Eduction() {
             />
           )}
         </AnimatePresence>,
-        document.body
+        document.body,
       )}
     </>
   );
