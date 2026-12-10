@@ -218,7 +218,7 @@ export default function About() {
         className="app-container"
       >
         <motion.h2 variants={titleV} className="font-title text-section">
-          /Who Am I
+          / Who Am I
         </motion.h2>
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div ref={photoRef}>

@@ -91,7 +91,7 @@ export default function Skills() {
           whileInView="show"
           viewport={VIEWPORT}
         >
-          /Skills
+          / Skills
         </motion.h2>
 
         {skills.map((group) => (

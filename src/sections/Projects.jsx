@@ -56,9 +56,10 @@ const imageWrap = {
   },
 };
 
+// FIX: t-tswira katb9a akbar men l-cadre (1.15) bach l-parallax ma ybanch fih fragh
 const imageInner = {
-  hidden: { scale: 1.2 },
-  show: { scale: 1, transition: { duration: 1.4, ease: EASE } },
+  hidden: { scale: 1.3 },
+  show: { scale: 1.15, transition: { duration: 1.4, ease: EASE } },
 };
 
 const tagsWrap = {
@@ -103,15 +104,16 @@ function ProjectCard({ project, reduce }) {
     offset: ["start end", "end start"],
   });
 
+  // FIX: parallax kter wad7
   const imgY = useTransform(
     scrollYProgress,
     [0, 1],
-    reduce ? ["0%", "0%"] : ["-8%", "8%"],
+    reduce ? ["0%", "0%"] : ["-10%", "10%"],
   );
   const cardY = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    reduce ? [0, 0, 0] : [24, 0, -12],
+    reduce ? [0, 0, 0] : [40, 0, -20],
   );
 
   const mx = useMotionValue(0);
@@ -131,19 +133,26 @@ function ProjectCard({ project, reduce }) {
   };
 
   return (
+    // FIX: l-card kamla katdkhol b fade
     <motion.li
       ref={ref}
       style={{ y: cardY }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: EASE }}
       className="mx-auto w-full max-w-[350px] xl:max-w-[750px]"
     >
       <article>
+        {/* FIX: amount 0.4 bach l-reveal ytla9 mli t-tswira tban mzyan */}
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.4 }}
         >
           <motion.a
             variants={imageWrap}
+            href={project.live}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
@@ -201,7 +210,7 @@ function ProjectCard({ project, reduce }) {
                   key={t}
                   variants={tag}
                   whileHover={reduce ? undefined : { y: -2 }}
-                  className={`font-text whitespace-nowrap rounded-full border px-2.5 py-1 text-[11.5px] md:text-sm xl:text-[15px]`}
+                  className="font-text whitespace-nowrap rounded-full border px-2.5 py-1 text-[11.5px] md:text-sm xl:text-[15px]"
                 >
                   {t}
                 </motion.li>
@@ -227,32 +236,21 @@ function ProjectCard({ project, reduce }) {
             </motion.a>
 
             <motion.a
-              className={`flex size-7 items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary`}
+              className="flex size-7 items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${project.title} live`}
               variants={{
-                rest: { rotate: 0, backgroundColor: "rgba(0,0,0,0)" },
-                hover: {
-                  rotate: reduce ? 0 : 45,
-                  backgroundColor: reduce ? "rgba(0,0,0,0)" : "",
-                },
+                rest: { rotate: 0 },
+                hover: { rotate: reduce ? 0 : 45 },
               }}
               initial="rest"
               whileHover="hover"
               whileTap={reduce ? undefined : { scale: 0.9 }}
               transition={ICON_SPRING}
             >
-              <motion.img
-                className="size-3.5 xl:size-4"
-                src={ArrowTopRight}
-                alt=""
-                variants={{
-                  rest: { filter: "invert(0)" },
-                  hover: { filter: reduce ? "invert(0)" : "invert(0)" },
-                }}
-              />
+              <img className="size-3.5 xl:size-4" src={ArrowTopRight} alt="" />
             </motion.a>
           </motion.div>
         </motion.div>
@@ -277,17 +275,9 @@ export default function Projects() {
       ref={sectionRef}
       className="relative isolate overflow-x-clip"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {BLOBS.map((blob, i) => (
-          <Blob
-            key={i}
-            reduce={reduce}
-            scrollYProgress={scrollYProgress}
-            {...blob}
-          />
+          <Blob key={i} reduce={reduce} scrollYProgress={scrollYProgress} {...blob} />
         ))}
       </div>
 
@@ -299,7 +289,7 @@ export default function Projects() {
           whileInView="show"
           viewport={{ once: true, amount: 0.05 }}
         >
-          /Projects
+          / Projects
         </motion.h2>
 
         <ul className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-2">

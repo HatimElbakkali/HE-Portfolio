@@ -47,7 +47,7 @@ export default function Contact() {
       >
         <div className="overflow-hidden">
           <motion.h1 variants={maskUp} className="text-section font-title">
-            /Contact
+            / Contact
           </motion.h1>
         </div>
 

@@ -88,7 +88,7 @@ export default function Eduction() {
           whileInView="show"
           viewport={VIEWPORT}
         >
-          /Eduction
+          / Education
         </motion.h2>
 
         <div className="flex flex-col xl:flex-row justify-center items-center gap-14 xl:gap-28">

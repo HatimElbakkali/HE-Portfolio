@@ -53,7 +53,7 @@ html.menu-open {
   }
 
   .text-section {
-    @apply text-center text-4xl my-18 xl:text-4xl 2xl:text-6xl lg:my-28
+    @apply text-primary text-center text-4xl my-18 xl:text-4xl 2xl:text-6xl lg:my-28
   }
 
   .pill {

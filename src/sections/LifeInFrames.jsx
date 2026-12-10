@@ -25,7 +25,7 @@ export default function SocialsSection() {
           whileInView="show"
           viewport={VIEWPORT}
         >
-          /Life in Frames
+          / Life in Frames
         </motion.h2>
 
       <div className="mx-auto mt-10 flex justify-center md:mt-12">
