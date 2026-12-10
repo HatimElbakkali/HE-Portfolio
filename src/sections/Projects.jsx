@@ -56,7 +56,6 @@ const imageWrap = {
   },
 };
 
-// FIX: t-tswira katb9a akbar men l-cadre (1.15) bach l-parallax ma ybanch fih fragh
 const imageInner = {
   hidden: { scale: 1.3 },
   show: { scale: 1.15, transition: { duration: 1.4, ease: EASE } },
@@ -104,7 +103,6 @@ function ProjectCard({ project, reduce }) {
     offset: ["start end", "end start"],
   });
 
-  // FIX: parallax kter wad7
   const imgY = useTransform(
     scrollYProgress,
     [0, 1],
@@ -133,7 +131,6 @@ function ProjectCard({ project, reduce }) {
   };
 
   return (
-    // FIX: l-card kamla katdkhol b fade
     <motion.li
       ref={ref}
       style={{ y: cardY }}
@@ -144,7 +141,6 @@ function ProjectCard({ project, reduce }) {
       className="mx-auto w-full max-w-[350px] xl:max-w-[750px]"
     >
       <article>
-        {/* FIX: amount 0.4 bach l-reveal ytla9 mli t-tswira tban mzyan */}
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -259,7 +255,7 @@ function ProjectCard({ project, reduce }) {
   );
 }
 
-/* ---------- Section ---------- */
+/* ---------- Section Projects ---------- */
 export default function Projects() {
   const reduce = useReducedMotion();
   const sectionRef = useRef(null);
